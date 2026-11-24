@@ -13,10 +13,13 @@ int main(){
 		if(b=="min"){
 			a/=60;
 		}
+		if(a>=180){
+			a=360-a; 
+		}
 		a=a*acos(-1.0)/180;
 		ans1=r*a;
 		ans2=2*r*sin(a/2);
-		printf("%0.6f %0.6f\n",ans1,ans2);
+		printf("%0.6f %0.6f\n",abs(ans1),abs(ans2));
 	}
 
 	return 0;

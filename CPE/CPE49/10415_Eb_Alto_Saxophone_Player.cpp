@@ -1,211 +1,99 @@
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 
 using namespace std;
 
-int put(int finger,bool check[]){
-	if(check[finger-1]==false){
-		check[finger-1]=true;
-		return 1;
-	}
-	else{
-		return 0;
+void fd(int key[],bool check[],int cnt[]){
+	for(int i=0;i<10;i++){
+		if(key[i]){
+			if(!check[i]){
+				cnt[i]+=1;
+				check[i]=true;
+			}
+		}
+		else{
+			check[i]=false;
+		}
 	}
 }
 
 int main(){
-
-	int t,sum,count[10];
-	string a;
-	char now;
-	bool check[10];
-
+	
+	int key[14][10]={
+		{0,1,1,1,0,0,1,1,1,1},
+		{0,1,1,1,0,0,1,1,1,0},
+		{0,1,1,1,0,0,1,1,0,0},
+		{0,1,1,1,0,0,1,0,0,0},
+		{0,1,1,1,0,0,0,0,0,0},
+		{0,1,1,0,0,0,0,0,0,0},
+		{0,1,0,0,0,0,0,0,0,0},
+		{0,0,1,0,0,0,0,0,0,0},
+		{1,1,1,1,0,0,1,1,1,0},
+		{1,1,1,1,0,0,1,1,0,0},
+		{1,1,1,1,0,0,1,0,0,0},
+		{1,1,1,1,0,0,0,0,0,0},
+		{1,1,1,0,0,0,0,0,0,0},
+		{1,1,0,0,0,0,0,0,0,0}
+	};
+	int t;
 	cin>>t;
+	cin.ignore();
 	while(t>0){
-		sum=0;
-		cin>>a;
-		for(int i=0;i<10;i++){
-			check[i]=false;
-			count[i]=0;
-		}
-		
-		for(int i=0;i<a.size();i++){
-			now=a[i];
+		int cnt[10]={0};
+	    bool check[10]={false};
+		string input;
+		getline(cin,input);
+		for(int i=0;i<input.size();i++){
+			char now;
+			now=input[i];
 			switch(now){
 				case 'c':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					count[7]+=put(8,check);
-					count[8]+=put(9,check);
-					count[9]+=put(10,check);
+					fd(key[0],check,cnt);
 					break;
 				case 'd':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					count[7]+=put(8,check);
-					count[8]+=put(9,check);
-					check[9]=false;
+					fd(key[1],check,cnt);
 					break;
 				case 'e':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					count[7]+=put(8,check);
-					check[8]=false;
-					check[9]=false;
+					fd(key[2],check,cnt);
 					break;
 				case 'f':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[3],check,cnt);
 					break;
 				case 'g':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[4],check,cnt);
 					break;
 				case 'a':
-					check[0]=false;
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					check[3]=false;
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[5],check,cnt);
 					break;
 				case 'b':
-					check[0]=false;
-					count[1]+=put(2,check);
-					check[2]=false;
-					check[3]=false;
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[6],check,cnt);
 					break;
 				case 'C':
-					check[0]=false;
-					check[1]=false;
-					count[2]+=put(3,check);
-					check[3]=false;
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[7],check,cnt);
 					break;
 				case 'D':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					count[7]+=put(8,check);
-					count[8]+=put(9,check);
-					check[9]=false;
+					fd(key[8],check,cnt);
 					break;
 				case 'E':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					count[7]+=put(8,check);
-					check[8]=false;	
-					check[9]=false;
+					fd(key[9],check,cnt);
 					break;
 				case 'F':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;	
-					check[5]=false;	
-					count[6]+=put(7,check);
-					check[7]=false;	
-					check[8]=false;	
-					check[9]=false;
+					fd(key[10],check,cnt);
 					break;
 				case 'G':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					count[3]+=put(4,check);
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[11],check,cnt);
 					break;
 				case 'A':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					count[2]+=put(3,check);
-					check[3]=false;
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[12],check,cnt);
 					break;
 				case 'B':
-					count[0]+=put(1,check);
-					count[1]+=put(2,check);
-					check[2]=false;
-					check[3]=false;
-					check[4]=false;
-					check[5]=false;
-					check[6]=false;
-					check[7]=false;
-					check[8]=false;
-					check[9]=false;
+					fd(key[13],check,cnt);
 					break;
 			}
 		}
 		for(int i=0;i<10;i++){
 			if(i!=0)
 			cout<<" ";
-			cout<<count[i];
+			cout<<cnt[i];
 		}
 		cout<<endl;
 		t--;

@@ -4,7 +4,7 @@
 using namespace std;
 
 int main(){
-	int t,N,left,right,n[10001];
+	long long int t,N,left,right,n[10000];
 	string temp;
 	bool check;
 	cin>>t;
@@ -18,7 +18,7 @@ int main(){
 		}
 		left=0;
 		right=N*N-1;
-		while(left<right){
+		while(left<=right){
 			if(n[left]<0 || n[left]!=n[right] || n[right]<0){
 				check=false;
 				break;

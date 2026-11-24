@@ -11,16 +11,29 @@ bin/
 obj/
 build/
 
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
 # Writing drafts are kept out of the repository
 00-Writing/
 
-# Local-only multi-judge submission tool
-/JudgeSubmit/
+# Local-only tools: JudgeSubmit holds credentials, cookies, and submission records
+/工具/
 
-# Local scratch input files
+# Local scratch input files (problem statements / sample data)
 00_00.txt
+
+# Local-only TransitLogic rating data
+/CPE/official_star_ratings.csv
+/CPE/estimated_star_ratings.csv
 
 # Local environment files; keep the example template shareable
 .env
 .env.*
 !.env.example
+
+# OS-generated files
+Thumbs.db
+desktop.ini

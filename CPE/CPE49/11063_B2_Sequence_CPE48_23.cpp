@@ -5,14 +5,27 @@ using namespace std;
 
 int main(){
 
-	long long N,n,count=0;
-	bool check;
+	long long int N,n,count=0;
+	bool check=false;
 	while(cin>>N){
 		count+=1;
-		vector<int> a,b;
+		vector<long long int> a,b;
+		check=false;
 		for(int i=0;i<N;i++){
 			cin>>n;
+			if(n<1){
+				check=true;
+			}
+			if(i!=0){
+				if(n<=a[a.size()-1]){
+					check=true;
+				}
+			}
 			a.push_back(n);
+		}
+		if(check){
+			cout<<"Case #"<<count<<": It is not a B2-Sequence."<<endl<<endl;
+			continue;
 		}
 		for(int i=0;i<a.size();i++){
 			for(int j=i;j<a.size();j++){

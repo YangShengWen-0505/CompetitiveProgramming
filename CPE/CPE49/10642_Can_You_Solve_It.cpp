@@ -3,7 +3,7 @@
 using namespace std;
 
 int main(){
-	int n,x1,y1,x2,y2,sum1,sum2;
+	long long int n,x1,y1,x2,y2,sum1,sum2;
 	
 	cin>>n;
 	for(int t=0;t<n;t++){
