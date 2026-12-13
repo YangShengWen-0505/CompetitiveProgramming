@@ -12,6 +12,15 @@
 | `CPE/CPE49/` | CPE 49 題題庫解法 |
 | `CPE/CPE56/` | CPE 56 題庫練習，依場次分類 |
 
+## 星等資料
+
+| 檔案 | 說明 |
+| --- | --- |
+| `CPE/official_star_ratings.csv` | 官方星等，欄位為 `problem_id`、`official_star_rating` |
+| `CPE/estimated_star_ratings.csv` | 估計星等，欄位為 `problem_id`、`estimated_star_rating` |
+
+`problem_id` 為 UVa 題號（不含前置零，例如 `100`），對應到 `.cpp` 檔名中的五位數題號（例如 `00100`）。
+
 ## 檔案與練習方式
 
 每個 `.cpp` 檔案對應一道題目，檔名通常包含題號或題目名稱，方便查找。練習時請依題目要求編譯程式，並確認輸入與輸出格式符合線上評測平台的規定。

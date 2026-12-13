@@ -1,33 +1,28 @@
-#include <iostream>
-#include <string>
+#include <bits/stdc++.h>
 
 using namespace std;
 
 int main(){
-	
-	int count=0,i;
-	bool flag;
-	string a;
-	flag=false;
-	while(getline(cin,a)){
-		for(i=0;i<a.size();i++){
-			if(a[i]=='"'){
-				if(flag==false){
-					cout<<"``";
-					flag=true;
-				}
-				else{
-					cout<<"''";
-					flag=false;
-				}
-			}
-			else{
-				cout<<a[i];	
-			}
-		}
-		cout<<endl;
-		a.clear();
-	}
-	
-	return 0;
+  
+  	string input;
+  	bool ch=false;
+  
+  	while(getline(cin,input)){
+	    for(int i=0;i<input.size();i++){
+		    if(input[i]=='"'){
+			 	if(!ch){
+		    	cout<<"``";
+		        ch=true;
+		      	}
+		        else{
+			    	cout<<"''";
+			    	ch=false;
+			    }
+		    }
+		    else
+		    	cout<<input[i];
+	    }
+	    cout<<endl;
+  	}
+    return 0;
 }

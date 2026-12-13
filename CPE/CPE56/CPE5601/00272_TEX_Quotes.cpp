@@ -5,9 +5,9 @@ using namespace std;
 int main(){
   
   	string input;
+  	bool ch=false;
   
   	while(getline(cin,input)){
-	  	bool ch=false;
 	    for(int i=0;i<input.size();i++){
 		    if(input[i]=='"'){
 			 	if(!ch){
