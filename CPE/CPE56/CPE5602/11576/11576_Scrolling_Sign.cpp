@@ -24,8 +24,8 @@ int main(){
 	    for(int i=1;i<input.size();i++){
 	    	string second=input[i];
 	    	for(int j=m;j>=1;j--){
-		        string check_first=first.substr(m-j,m);
-		        string check_second=second.substr(0,m);
+		        string check_first=first.substr(m-j,j);
+		        string check_second=second.substr(0,j);
 		        bool check=true;
 		        for(int k=0;k<j;k++){
 		          	if(check_first[k]!=check_second[k]){
@@ -34,9 +34,12 @@ int main(){
     				}
         		}
         		if(check){
-        			count=count+(second.size()-j);
+        			count=count+(m-j);
     				break;
     			}
+    			if(j==1){
+    				count=count+m;
+				}
       		}
     		first=input[i];
     	}

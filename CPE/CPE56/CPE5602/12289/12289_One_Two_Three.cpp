@@ -22,23 +22,32 @@ int main(){
 	cin.ignore();
 	for(int T=0;T<t;T++){
 	    string n;
+	    bool A,B;
 	    getline(cin,n);
 	    for(int i=0;i<10;i++){
 	     	if(n.size()==data[i].size()){
-		      	bool A=true,B=true;
+		      	A=true;
+				B=true;
 		      	for(int j=0;j<n.size();j++){
 			        if(data[i][j]!=n[j]){
-			        	if(A)
-			            A=false;
-			        }else{
-			            B=false;
-			          	break;
+			        	if(A){
+			        		A=false;
+						}
+						else if(B){
+							B=false;
+						}
+						else{
+							break;
+						}	
 			        }
 		        }
-		    }
-		    if(B){
-		    	cout<<i+1<<endl;
-		      	break;
+		        if(!A && !B){
+		        	continue;
+				}
+				else{
+					cout<<i+1<<endl;
+		      		break;
+				}
 		    }
 		}
     }
