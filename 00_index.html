@@ -3,127 +3,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>競技程式設計題目總覽</title>
+<title>競技程式設計題庫</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-    background: #f4f5f7;
-    color: #1f2328;
-    line-height: 1.6;
-  }
-  header {
-    background: #24292f;
-    color: #fff;
-    padding: 28px 24px;
-  }
-  header h1 { margin: 0 0 6px; font-size: 26px; }
-  header p { margin: 0; opacity: .75; font-size: 14px; }
-  main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 24px;
-  }
-  .total {
-    margin: 0 0 20px;
-    color: #57606a;
-    font-size: 14px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    display: block;
-    background: #fff;
-    border: 1px solid #d0d7de;
-    border-radius: 10px;
-    padding: 20px;
-    text-decoration: none;
-    color: inherit;
-    transition: box-shadow .15s, border-color .15s;
-  }
-  .card:hover, .card:focus-visible {
-    border-color: #0969da;
-    box-shadow: 0 4px 14px rgba(9, 105, 218, .15);
-    outline: none;
-  }
-  .card h2 {
-    margin: 0 0 6px;
-    font-size: 18px;
-    color: #0969da;
-  }
-  .card .count {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: #ddf4ff;
-    color: #0550ae;
-    font-size: 13px;
-  }
-  .card p {
-    margin: 0;
-    font-size: 14px;
-    color: #57606a;
-  }
-  .card .path {
-    margin-top: 10px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    color: #8c959f;
-    word-break: break-all;
-  }
+:root{
+  --bg:#eef1f6; --panel:#ffffff; --ink:#1d2330; --muted:#6b7385;
+  --accent:#0f766e; --accent-2:#115e59; --accent-bg:#f0fdfa; --line:#d9dee8;
+  --shadow:0 1px 3px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;min-height:100vh}
+
+/* top bar */
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:10;box-shadow:var(--shadow)}
+.brand{font-size:16px;font-weight:700;margin:0 4px 0 0;color:var(--accent-2);background:none;border:0;padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.brand:hover{background:var(--accent-bg)}
+select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;max-width:100%;background:#fff}
+#catPicker{min-width:150px;font-weight:600;color:var(--accent-2)}
+#setPicker{min-width:160px}
+#picker{min-width:300px;flex:1;max-width:460px}
+.nav{display:flex;gap:6px}
+.nav button{font:inherit;font-size:14px;width:36px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--accent-2);cursor:pointer}
+.nav button:hover{background:var(--accent-bg);border-color:var(--accent)}
+.counter{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+
+/* overview */
+#overview{max-width:980px;width:100%;margin:0 auto;padding:28px 18px 48px}
+.ov-head{margin:0 0 18px}
+.ov-head h2{margin:0 0 4px;font-size:22px;color:var(--ink)}
+.ov-head p{margin:0;color:var(--muted);font-size:14px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ov-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .12s;display:flex;flex-direction:column;gap:8px}
+.ov-card:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(15,118,110,.12);transform:translateY(-1px)}
+.ov-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ov-card h3{margin:0;font-size:17px;color:var(--accent-2)}
+.ov-badge{padding:2px 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent-2);font-size:12px;font-weight:600;border:1px solid #99f6e4}
+.ov-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+
+/* shared card & header */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:0}
+.col-head{padding:9px 14px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);background:#fafbfd;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.col-head b{color:var(--ink);font-weight:600;font-size:14px}
+.copy-btn{font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--accent-2);cursor:pointer}
+.copy-btn:hover{background:var(--accent-bg);border-color:var(--accent)}
+
+/* upper reading area */
+.reading{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;height:calc(100vh - 86px);min-height:520px;padding:14px 16px 0}
+#pdf{flex:1;min-height:0;width:100%;border:0;background:#525659}
+.pdf-missing{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);font-size:14px;background:#f8fafc;line-height:1.7}
+.zh-body{flex:1;min-height:0;overflow:auto;padding:20px 26px 36px;font-family:"Noto Serif TC","Source Han Serif TC","Microsoft JhengHei",serif;font-size:16px;line-height:1.85;text-align:justify}
+.zh-body .pno{font-family:Georgia,"Times New Roman",serif;color:var(--accent);font-weight:700;font-size:20px;margin-right:10px}
+.zh-body h2{font-size:21px;margin:0 0 14px;font-weight:700}
+.zh-body h3{font-size:15px;margin:18px 0 6px;color:var(--accent-2);border-bottom:1px solid var(--line);padding-bottom:3px;font-family:"Segoe UI","Microsoft JhengHei",sans-serif}
+.zh-body p{margin:0 0 8px}
+
+/* lower area */
+.lower{padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px}
+.note-box{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.note-box.formula{background:var(--accent-bg);border-color:#99f6e4}
+.note-label{font-size:12px;font-weight:700;color:var(--accent-2);margin-bottom:6px;letter-spacing:.3px}
+.note-text{font-size:14px;line-height:1.65;color:var(--ink);white-space:pre-line}
+
+.solution pre{margin:0;padding:16px 18px;overflow:auto;max-height:560px;background:#0f172a;color:#e2e8f0;font:13px/1.55 Consolas,"Cascadia Mono",monospace;tab-size:4}
+
+@media (max-width: 900px){
+  .reading{grid-template-columns:1fr;height:auto}
+  #pdf{height:65vh}
+  .zh-body{max-height:none}
+  #picker{min-width:0;max-width:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>競技程式設計題目總覽</h1>
-  <p>所有題目的總集合,點選分類即可進入各自的頁面</p>
+  <button class="brand" id="homeBtn" type="button" title="回到題庫總覽">題庫總覽</button>
+  <select id="catPicker" aria-label="選擇題庫分類"></select>
+  <select id="setPicker" aria-label="選擇子題組" style="display:none"></select>
+  <select id="picker" aria-label="選擇題目" style="display:none"></select>
+  <div class="nav" id="navBox" style="display:none">
+    <button id="prev" type="button" aria-label="上一題">◀</button>
+    <button id="next" type="button" aria-label="下一題">▶</button>
+  </div>
+  <span class="counter" id="counter"></span>
 </header>
 
-<main>
-  <p class="total">共 155 題</p>
-  <nav class="grid">
-    <a class="card" href="CPE/CPE49/00_CPE49.html">
-      <h2>CPE 49 題</h2>
-      <span class="count">49 題</span>
-      <p>CPE 第 49 次題目,英文原文與中文說明並列,附 C++ 解法。</p>
-      <div class="path">CPE/CPE49/00_CPE49.html</div>
-    </a>
-    <a class="card" href="CPE/CPE56/00_CPE56.html">
-      <h2>CPE 56 題</h2>
-      <span class="count">10 題</span>
-      <p>CPE 第 56 次題目,分為 CPE5601、CPE5602、CPE5603、CPE5606 四個子題組,可在頁面上切換,英文原文與中文說明並列,附 C++ 解法。</p>
-      <div class="path">CPE/CPE56/00_CPE56.html</div>
-    </a>
-    <a class="card" href="CPE/1-star/00_1-star.html">
-      <h2>CPE 1-star</h2>
-      <span class="count">9 題</span>
-      <p>一星題目,附英文原文、中文說明與 C++ 解法。</p>
-      <div class="path">CPE/1-star/00_1-star.html</div>
-    </a>
-    <a class="card" href="CPE/2-star/00_2-star.html">
-      <h2>CPE 2-star</h2>
-      <span class="count">12 題</span>
-      <p>二星題目,附英文原文、中文說明與 C++ 解法。</p>
-      <div class="path">CPE/2-star/00_2-star.html</div>
-    </a>
-    <a class="card" href="CPE/4-star/00_4-star.html">
-      <h2>CPE 4-star</h2>
-      <span class="count">1 題</span>
-      <p>四星題目,附英文原文、中文說明與 C++ 解法。</p>
-      <div class="path">CPE/4-star/00_4-star.html</div>
-    </a>
-    <a class="card" href="UVA/00_UVA.html">
-      <h2>UVA 題庫</h2>
-      <span class="count">74 題</span>
-      <p>UVA 題目集合,附英文原文、中文說明與 C++ 解法。</p>
-      <div class="path">UVA/00_UVA.html</div>
-    </a>
-  </nav>
+<main id="overview">
+  <div class="ov-head">
+    <h2>競技程式設計題庫</h2>
+    <p>共 6 個分類、159 題</p>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
 </main>
+
+<div id="reader" style="display:none">
+  <section class="reading">
+    <div class="card">
+      <div class="col-head"><b>英文題目</b><span id="pdfName"></span></div>
+      <iframe id="pdf" title="英文題目"></iframe>
+      <div class="pdf-missing" id="pdfMissing" style="display:none"></div>
+    </div>
+    <div class="card">
+      <div class="col-head"><b>中文題目</b></div>
+      <div class="zh-body" id="zh"></div>
+    </div>
+  </section>
+
+  <section class="lower">
+    <div class="card">
+      <div class="col-head"><b>解題思路・語法重點</b></div>
+      <div class="notes-grid" id="notes"></div>
+    </div>
+    <div class="card solution">
+      <div class="col-head">
+        <b>解法</b>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span id="solName"></span>
+          <button class="copy-btn" id="copyBtn" type="button">複製程式碼</button>
+        </div>
+      </div>
+      <pre><code id="code"></code></pre>
+    </div>
+  </section>
+</div>
+
+<script>
+const CATEGORIES = [{"id": "CPE49", "name": "CPE 49 題", "desc": "CPE 第 49 次精選題目，英文原文與中文翻譯並列，附解題思路與 C++ 解法。", "base": "CPE/CPE49/", "count": 49, "problems": [{"id": 100, "file": "00100_The_3n_1_problem.cpp", "pdf": "00100/00100_The_3n_1_problem.pdf", "data": "00100/problem.js", "en": "The 3n + 1 problem"}, {"id": 118, "file": "00118_Mutant_Flatworld_Explorers.cpp", "pdf": "00118/00118_Mutant_Flatworld_Explorers.pdf", "data": "00118/problem.js", "en": "Mutant Flatworld Explorers"}, {"id": 272, "file": "00272_TeX_Quotes.cpp", "pdf": "00272/00272_TeX_Quotes.pdf", "data": "00272/problem.js", "en": "TeX Quotes"}, {"id": 299, "file": "00299_Train_Swapping.cpp", "pdf": "00299/00299_Train_Swapping.pdf", "data": "00299/problem.js", "en": "Train Swapping"}, {"id": 490, "file": "00490_Rotating_Sentences.cpp", "pdf": "00490/00490_Rotating_Sentences.pdf", "data": "00490/problem.js", "en": "Rotating Sentences"}, {"id": 948, "file": "00948_Fibonaccimal_Base.cpp", "pdf": "00948/00948_Fibonaccimal_Base.pdf", "data": "00948/problem.js", "en": "Fibonaccimal Base"}, {"id": 10008, "file": "10008_What's_Cryptanalysis.cpp", "pdf": "10008/10008_What's_Cryptanalysis.pdf", "data": "10008/problem.js", "en": "What's Cryptanalysis?"}, {"id": 10019, "file": "10019_Funny_Encryption_Method.cpp", "pdf": "10019/10019_Funny_Encryption_Method.pdf", "data": "10019/problem.js", "en": "Funny Encryption Method"}, {"id": 10035, "file": "10035_Primary_Arithmetic.cpp", "pdf": "10035/10035_Primary_Arithmetic.pdf", "data": "10035/problem.js", "en": "Primary Arithmetic"}, {"id": 10038, "file": "10038_Jolly_Jumpers.cpp", "pdf": "10038/10038_Jolly_Jumpers.pdf", "data": "10038/problem.js", "en": "Jolly Jumpers"}, {"id": 10041, "file": "10041_Vito's_family.cpp", "pdf": "10041/10041_Vito's_family.pdf", "data": "10041/problem.js", "en": "Vito's family"}, {"id": 10050, "file": "10050_Hartals.cpp", "pdf": "10050/10050_Hartals.pdf", "data": "10050/problem.js", "en": "Hartals"}, {"id": 10055, "file": "10055_Hashmat_the_brave_warrior.cpp", "pdf": "10055/10055_Hashmat_the_brave_warrior.pdf", "data": "10055/problem.js", "en": "Hashmat the brave warrior"}, {"id": 10056, "file": "10056_What_is_the_Probability.cpp", "pdf": "10056/10056_What_is_the_Probability.pdf", "data": "10056/problem.js", "en": "What is the Probability?"}, {"id": 10057, "file": "10057_A_mid_summer_nights_dream.cpp", "pdf": "10057/10057_A_mid_summer_nights_dream.pdf", "data": "10057/problem.js", "en": "A mid-summer night's dream"}, {"id": 10062, "file": "10062_Tell_me_the_frequencies.cpp", "pdf": "10062/10062_Tell_me_the_frequencies.pdf", "data": "10062/problem.js", "en": "Tell me the frequencies!"}, {"id": 10071, "file": "10071_Back_to_High_School_Physics.cpp", "pdf": "10071/10071_Back_to_High_School_Physics.pdf", "data": "10071/problem.js", "en": "Back to High School Physics"}, {"id": 10093, "file": "10093_An_Easy_Problem.cpp", "pdf": "10093/10093_An_Easy_Problem.pdf", "data": "10093/problem.js", "en": "An Easy Problem!"}, {"id": 10101, "file": "10101_Bangla_Numbers.cpp", "pdf": "10101/10101_Bangla_Numbers.pdf", "data": "10101/problem.js", "en": "Bangla Numbers"}, {"id": 10170, "file": "10170_The_Hotel_with_Infinite_Rooms.cpp", "pdf": "10170/10170_The_Hotel_with_Infinite_Rooms.pdf", "data": "10170/problem.js", "en": "The Hotel with Infinite Rooms"}, {"id": 10189, "file": "10189_Minesweeper.cpp", "pdf": "10189/10189_Minesweeper.pdf", "data": "10189/problem.js", "en": "Minesweeper"}, {"id": 10190, "file": "10190_Divide_But_Not_Quite_Conquer.cpp", "pdf": "10190/10190_Divide_But_Not_Quite_Conquer.pdf", "data": "10190/problem.js", "en": "Divide, But Not Quite Conquer!"}, {"id": 10193, "file": "10193_All_You_Need_Is_Love.cpp", "pdf": "10193/10193_All_You_Need_Is_Love.pdf", "data": "10193/problem.js", "en": "All You Need Is Love"}, {"id": 10221, "file": "10221_Satellites.cpp", "pdf": "10221/10221_Satellites.pdf", "data": "10221/problem.js", "en": "Satellites"}, {"id": 10222, "file": "10222_Decode_the_Mad_man.cpp", "pdf": "10222/10222_Decode_the_Mad_man.pdf", "data": "10222/problem.js", "en": "Decode the Mad man"}, {"id": 10226, "file": "10226_Hardwood_species.cpp", "pdf": "10226/10226_Hardwood_species.pdf", "data": "10226/problem.js", "en": "Hardwood Species"}, {"id": 10235, "file": "10235_Simply_Emirp.cpp", "pdf": "10235/10235_Simply_Emirp.pdf", "data": "10235/problem.js", "en": "Simply Emirp"}, {"id": 10242, "file": "10242_Fourth_Point!.cpp", "pdf": "10242/10242_Fourth_Point!.pdf", "data": "10242/problem.js", "en": "Fourth Point!!"}, {"id": 10252, "file": "10252_Common_Permutation.cpp", "pdf": "10252/10252_Common_Permutation.pdf", "data": "10252/problem.js", "en": "Common Permutation"}, {"id": 10268, "file": "10268_498'.cpp", "pdf": "10268/10268_498'.pdf", "data": "10268/problem.js", "en": "498-bis"}, {"id": 10409, "file": "10409_Die_Game.cpp", "pdf": "10409/10409_Die_Game.pdf", "data": "10409/problem.js", "en": "Die Game"}, {"id": 10415, "file": "10415_Eb_Alto_Saxophone_Player.cpp", "pdf": "10415/10415_Eb_Alto_Saxophone_Player.pdf", "data": "10415/problem.js", "en": "Eb Alto Saxophone Player"}, {"id": 10420, "file": "10420_List_of_Conquests.cpp", "pdf": "10420/10420_List_of_Conquests.pdf", "data": "10420/problem.js", "en": "List of Conquests"}, {"id": 10642, "file": "10642_Can_You_Solve_It.cpp", "pdf": "10642/10642_Can_You_Solve_It.pdf", "data": "10642/problem.js", "en": "Can You Solve It?"}, {"id": 10783, "file": "10783_Odd_Sum.cpp", "pdf": "10783/10783_Odd_Sum.pdf", "data": "10783/problem.js", "en": "Odd Sum"}, {"id": 10812, "file": "10812_Beat_the_Spread.cpp", "pdf": "10812/10812_Beat_the_Spread.pdf", "data": "10812/problem.js", "en": "Beat the Spread!"}, {"id": 10908, "file": "10908_Largest_Square.cpp", "pdf": "10908/10908_Largest_Square.pdf", "data": "10908/problem.js", "en": "Largest Square"}, {"id": 10922, "file": "10922_2_the_9s.cpp", "pdf": "10922/10922_2_the_9s.pdf", "data": "10922/problem.js", "en": "2 the 9s"}, {"id": 10929, "file": "10929_You_can_say_11.cpp", "pdf": "10929/10929_You_can_say_11.pdf", "data": "10929/problem.js", "en": "You can say 11"}, {"id": 10931, "file": "10931_Parity.cpp", "pdf": "10931/10931_Parity.pdf", "data": "10931/problem.js", "en": "Parity"}, {"id": 11005, "file": "11005_Cheapest_Base.cpp", "pdf": "11005/11005_Cheapest_Base.pdf", "data": "11005/problem.js", "en": "Cheapest Base"}, {"id": 11063, "file": "11063_B2_Sequence_CPE48_23.cpp", "pdf": "11063/11063_B2_Sequence_CPE48_23.pdf", "data": "11063/problem.js", "en": "B2-Sequence"}, {"id": 11150, "file": "11150_Cola.cpp", "pdf": "11150/11150_Cola.pdf", "data": "11150/problem.js", "en": "Cola"}, {"id": 11321, "file": "11321_Sort_Sort_and_Sort.cpp", "pdf": "11321/11321_Sort_Sort_and_Sort.pdf", "data": "11321/problem.js", "en": "Sort! Sort!! And Sort!!!"}, {"id": 11332, "file": "11332_Summing_Digits.cpp", "pdf": "11332/11332_Summing_Digits.pdf", "data": "11332/problem.js", "en": "Summing Digits"}, {"id": 11349, "file": "11349_Symmetric_Matrix.cpp", "pdf": "11349/11349_Symmetric_Matrix.pdf", "data": "11349/problem.js", "en": "Symmetric Matrix"}, {"id": 11417, "file": "11417_GCD.cpp", "pdf": "11417/11417_GCD.pdf", "data": "11417/problem.js", "en": "GCD"}, {"id": 11461, "file": "11461_quare_Numbers.cpp", "pdf": "11461/11461_quare_Numbers.pdf", "data": "11461/problem.js", "en": "Square Numbers"}, {"id": 12019, "file": "12019_Doom's_Day_Algorithm.cpp", "pdf": "12019/12019_Doom's_Day_Algorithm.pdf", "data": "12019/problem.js", "en": "Doom's Day Algorithm"}]}, {"id": "CPE56", "name": "CPE 56 題", "desc": "CPE 第 56 次題目，包含 CPE5601、CPE5602、CPE5603、CPE5606 四個子題組。", "base": "CPE/CPE56/", "count": 11, "sets": [{"name": "CPE5601", "folder": "CPE5601", "problems": [{"id": 272, "file": "00272_TeX_Quotes.cpp", "pdf": "CPE5601/00272/00272_TeX_Quotes.pdf", "data": "CPE5601/00272/problem.js", "en": "TeX Quotes"}, {"id": 392, "file": "00392_Polynomial_Showdown.cpp", "pdf": "CPE5601/00392/00392_Polynomial_Showdown.pdf", "data": "CPE5601/00392/problem.js", "en": "Polynomial Showdown"}, {"id": 1586, "file": "01586_Molar_mass.cpp", "pdf": "CPE5601/01586/01586_Molar_mass.pdf", "data": "CPE5601/01586/problem.js", "en": "Molar mass"}, {"id": 11356, "file": "11356_Dates.cpp", "pdf": "CPE5601/11356/11356_Dates.pdf", "data": "CPE5601/11356/problem.js", "en": "Dates"}]}, {"name": "CPE5602", "folder": "CPE5602", "problems": [{"id": 10921, "file": "10921_Find_The_Telephone.cpp", "pdf": "CPE5602/10921/10921_Find_The_Telephone.pdf", "data": "CPE5602/10921/problem.js", "en": "Find The Telephone"}, {"id": 11541, "file": "11541_Decoding.cpp", "pdf": "CPE5602/11541/11541_Decoding.pdf", "data": "CPE5602/11541/problem.js", "en": "Decoding"}, {"id": 11576, "file": "11576_Scrolling_Sign.cpp", "pdf": "CPE5602/11576/11576_Scrolling_Sign.pdf", "data": "CPE5602/11576/problem.js", "en": "Scrolling Sign"}, {"id": 12289, "file": "12289_One_Two_Three.cpp", "pdf": "CPE5602/12289/12289_One_Two_Three.pdf", "data": "CPE5602/12289/problem.js", "en": "One-Two-Three"}]}, {"name": "CPE5603", "folder": "CPE5603", "problems": [{"id": 11219, "file": "11219_How_old_are_you.cpp", "pdf": "CPE5603/11219/11219_How_old_are_you.pdf", "data": "CPE5603/11219/problem.js", "en": "How old are you?"}, {"id": 11650, "file": "11650_Mirror_Clock.cpp", "pdf": "CPE5603/11650/11650_Mirror_Clock.pdf", "data": "CPE5603/11650/problem.js", "en": "Mirror Clock"}]}, {"name": "CPE5606", "folder": "CPE5606", "problems": [{"id": 11121, "file": "11121_Base_-2.cpp", "pdf": null, "data": "CPE5606/11121/problem.js", "en": "Base -2"}]}]}, {"id": "1-star", "name": "CPE 1-star", "desc": "CPE 一顆星練習題庫。", "base": "CPE/1-star/", "count": 9, "problems": [{"id": 82, "file": "00082_WERTYU.cpp", "pdf": "00082/00082_WERTYU.pdf", "data": "data/00082.js", "en": "WERTYU"}, {"id": 401, "file": "00401_Palindromes.cpp", "pdf": "00401/00401_Palindromes.pdf", "data": "data/00401.js", "en": "Palindromes"}, {"id": 10162, "file": "10162_Last_Digit.cpp", "pdf": "10162/10162_Last_Digit.pdf", "data": "data/10162.js", "en": "Last Digit"}, {"id": 10209, "file": "10209_Is_This_Integration.cpp", "pdf": "10209/10209_Is_This_Integration.pdf", "data": "data/10209.js", "en": "Is This Integration?"}, {"id": 10215, "file": "10215_The_Largest_Smallest_Box.cpp", "pdf": "10215/10215_The_Largest_Smallest_Box.pdf", "data": "data/10215.js", "en": "The Largest/Smallest Box ..."}, {"id": 10258, "file": "10258_Contest_Scoreboard.cpp", "pdf": "10258/10258_Contest_Scoreboard.pdf", "data": "data/10258.js", "en": "Contest Scoreboard"}, {"id": 10260, "file": "10260_Soundex.cpp", "pdf": "10260/10260_Soundex.pdf", "data": "data/10260.js", "en": "Soundex"}, {"id": 10279, "file": "10279_Mine_Sweeper.cpp", "pdf": "10279/10279_Mine_Sweeper.pdf", "data": "data/10279.js", "en": "Mine Sweeper"}, {"id": 10281, "file": "10281_Average_Speed.cpp", "pdf": "10281/10281_Average_Speed.pdf", "data": "data/10281.js", "en": "Average Speed"}]}, {"id": "2-star", "name": "CPE 2-star", "desc": "CPE 二顆星練習題庫。", "base": "CPE/2-star/", "count": 12, "problems": [{"id": 10009, "file": "10009_All_Roads_Lead_Where.cpp", "pdf": "10009/10009_All_Roads_Lead_Where.pdf", "data": "data/10009.js", "en": "All Roads Lead Where?"}, {"id": 10127, "file": "10127_Ones.cpp", "pdf": "10127/10127_Ones.pdf", "data": "data/10127.js", "en": "Ones"}, {"id": 10338, "file": "10338_Mischievous_Children.cpp", "pdf": "10338/10338_Mischievous_Children.pdf", "data": "data/10338.js", "en": "Mischievous Children"}, {"id": 10579, "file": "10579_Fibonacci_Numbers.cpp", "pdf": "10579/10579_Fibonacci_Numbers.pdf", "data": "data/10579.js", "en": "Fibonacci Numbers"}, {"id": 10673, "file": "10673_Play_with_Floor_and_Ceil.cpp", "pdf": "10673/10673_Play_with_Floor_and_Ceil.pdf", "data": "data/10673.js", "en": "Play with Floor and Ceil"}, {"id": 10800, "file": "10800_Not_That_Kind_of_Graph.cpp", "pdf": "10800/10800_Not_That_Kind_of_Graph.pdf", "data": "data/10800.js", "en": "Not That Kind of Graph"}, {"id": 10858, "file": "10858_Unique_Factorization.cpp", "pdf": "10858/10858_Unique_Factorization.pdf", "data": "data/10858.js", "en": "Unique Factorization"}, {"id": 11042, "file": "11042_Complex_difficult_and_complicated.cpp", "pdf": "11042/11042_Complex_difficult_and_complicated.pdf", "data": "data/11042.js", "en": "Complex, difficult and complicated"}, {"id": 11078, "file": "11078_Open_Credit_System.cpp", "pdf": "11078/11078_Open_Credit_System.pdf", "data": "data/11078.js", "en": "Open Credit System"}, {"id": 11344, "file": "11344_The_Huge_One.cpp", "pdf": "11344/11344_The_Huge_One.pdf", "data": "data/11344.js", "en": "The Huge One"}, {"id": 11583, "file": "11583_Alien_DNA.cpp", "pdf": "11583/11583_Alien_DNA.pdf", "data": "data/11583.js", "en": "Alien DNA"}, {"id": 12032, "file": "12032_The_Monkey_and_the_Oiled_Bamboo.cpp", "pdf": "12032/12032_The_Monkey_and_the_Oiled_Bamboo.pdf", "data": "data/12032.js", "en": "The Monkey and the Oiled Bamboo"}]}, {"id": "4-star", "name": "CPE 4-star", "desc": "CPE 四顆星練習題庫。", "base": "CPE/4-star/", "count": 1, "problems": [{"id": 10229, "file": "10229_Modular_Fibonacci.cpp", "pdf": "10229/10229_Modular_Fibonacci.pdf", "data": "data/10229.js", "en": "Modular Fibonacci"}]}, {"id": "UVA", "name": "UVA 題庫", "desc": "UVa Online Judge 題庫總整理。", "base": "UVA/", "count": 78, "problems": [{"id": 82, "file": "00082_WERTYU.cpp", "pdf": "00082/00082_WERTYU.pdf", "data": "00082/problem.js", "en": "WERTYU"}, {"id": 100, "file": "00100_The_3n_1_problem.cpp", "pdf": "00100/00100_The_3n_1_problem.pdf", "data": "00100/problem.js", "en": "The 3n + 1 problem"}, {"id": 118, "file": "00118_Mutant_Flatworld_Explorers.cpp", "pdf": "00118/00118_Mutant_Flatworld_Explorers.pdf", "data": "00118/problem.js", "en": "Mutant Flatworld Explorers"}, {"id": 272, "file": "00272_TeX_Quotes.cpp", "pdf": "00272/00272_TeX_Quotes.pdf", "data": "00272/problem.js", "en": "TeX Quotes"}, {"id": 299, "file": "00299_Train_Swapping.cpp", "pdf": "00299/00299_Train_Swapping.pdf", "data": "00299/problem.js", "en": "Train Swapping"}, {"id": 392, "file": "00392_Polynomial_Showdown.cpp", "pdf": "00392/00392_Polynomial_Showdown.pdf", "data": "00392/problem.js", "en": "Polynomial Showdown"}, {"id": 401, "file": "00401_Palindromes.cpp", "pdf": "00401/00401_Palindromes.pdf", "data": "00401/problem.js", "en": "Palindromes"}, {"id": 490, "file": "00490_Rotating_Sentences.cpp", "pdf": "00490/00490_Rotating_Sentences.pdf", "data": "00490/problem.js", "en": "Rotating Sentences"}, {"id": 948, "file": "00948_Fibonaccimal_Base.cpp", "pdf": "00948/00948_Fibonaccimal_Base.pdf", "data": "00948/problem.js", "en": "Fibonaccimal Base"}, {"id": 1586, "file": "01586_Molar_mass.cpp", "pdf": "01586/01586_Molar_mass.pdf", "data": "01586/problem.js", "en": "Molar mass"}, {"id": 10008, "file": "10008_What's_Cryptanalysis.cpp", "pdf": "10008/10008_What's_Cryptanalysis.pdf", "data": "10008/problem.js", "en": "What's Cryptanalysis?"}, {"id": 10009, "file": "10009_All_Roads_Lead_Where.cpp", "pdf": "10009/10009_All_Roads_Lead_Where.pdf", "data": "10009/problem.js", "en": "All Roads Lead Where?"}, {"id": 10019, "file": "10019_Funny_Encryption_Method.cpp", "pdf": "10019/10019_Funny_Encryption_Method.pdf", "data": "10019/problem.js", "en": "Funny Encryption Method"}, {"id": 10035, "file": "10035_Primary_Arithmetic.cpp", "pdf": "10035/10035_Primary_Arithmetic.pdf", "data": "10035/problem.js", "en": "Primary Arithmetic"}, {"id": 10038, "file": "10038_Jolly_Jumpers.cpp", "pdf": "10038/10038_Jolly_Jumpers.pdf", "data": "10038/problem.js", "en": "Jolly Jumpers"}, {"id": 10041, "file": "10041_Vito's_family.cpp", "pdf": "10041/10041_Vito's_family.pdf", "data": "10041/problem.js", "en": "Vito's family"}, {"id": 10050, "file": "10050_Hartals.cpp", "pdf": "10050/10050_Hartals.pdf", "data": "10050/problem.js", "en": "Hartals"}, {"id": 10055, "file": "10055_Hashmat_the_brave_warrior.cpp", "pdf": "10055/10055_Hashmat_the_brave_warrior.pdf", "data": "10055/problem.js", "en": "Hashmat the brave warrior"}, {"id": 10056, "file": "10056_What_is_the_Probability.cpp", "pdf": "10056/10056_What_is_the_Probability.pdf", "data": "10056/problem.js", "en": "What is the Probability?"}, {"id": 10057, "file": "10057_A_mid_summer_nights_dream.cpp", "pdf": "10057/10057_A_mid_summer_nights_dream.pdf", "data": "10057/problem.js", "en": "A mid-summer night's dream"}, {"id": 10062, "file": "10062_Tell_me_the_frequencies.cpp", "pdf": "10062/10062_Tell_me_the_frequencies.pdf", "data": "10062/problem.js", "en": "Tell me the frequencies!"}, {"id": 10071, "file": "10071_Back_to_High_School_Physics.cpp", "pdf": "10071/10071_Back_to_High_School_Physics.pdf", "data": "10071/problem.js", "en": "Back to High School Physics"}, {"id": 10093, "file": "10093_An_Easy_Problem.cpp", "pdf": "10093/10093_An_Easy_Problem.pdf", "data": "10093/problem.js", "en": "An Easy Problem!"}, {"id": 10101, "file": "10101_Bangla_Numbers.cpp", "pdf": "10101/10101_Bangla_Numbers.pdf", "data": "10101/problem.js", "en": "Bangla Numbers"}, {"id": 10127, "file": "10127_Ones.cpp", "pdf": "10127/10127_Ones.pdf", "data": "10127/problem.js", "en": "Ones"}, {"id": 10162, "file": "10162_Last_Digit.cpp", "pdf": "10162/10162_Last_Digit.pdf", "data": "10162/problem.js", "en": "Last Digit"}, {"id": 10170, "file": "10170_The_Hotel_with_Infinite_Rooms.cpp", "pdf": "10170/10170_The_Hotel_with_Infinite_Rooms.pdf", "data": "10170/problem.js", "en": "The Hotel with Infinite Rooms"}, {"id": 10189, "file": "10189_Minesweeper.cpp", "pdf": "10189/10189_Minesweeper.pdf", "data": "10189/problem.js", "en": "Minesweeper"}, {"id": 10190, "file": "10190_Divide_But_Not_Quite_Conquer.cpp", "pdf": "10190/10190_Divide_But_Not_Quite_Conquer.pdf", "data": "10190/problem.js", "en": "Divide, But Not Quite Conquer!"}, {"id": 10193, "file": "10193_All_You_Need_Is_Love.cpp", "pdf": "10193/10193_All_You_Need_Is_Love.pdf", "data": "10193/problem.js", "en": "All You Need Is Love"}, {"id": 10209, "file": "10209_Is_This_Integration.cpp", "pdf": "10209/10209_Is_This_Integration.pdf", "data": "10209/problem.js", "en": "Is This Integration?"}, {"id": 10215, "file": "10215_The_Largest_Smallest_Box.cpp", "pdf": "10215/10215_The_Largest_Smallest_Box.pdf", "data": "10215/problem.js", "en": "The Largest/Smallest Box ..."}, {"id": 10221, "file": "10221_Satellites.cpp", "pdf": "10221/10221_Satellites.pdf", "data": "10221/problem.js", "en": "Satellites"}, {"id": 10222, "file": "10222_Decode_the_Mad_man.cpp", "pdf": "10222/10222_Decode_the_Mad_man.pdf", "data": "10222/problem.js", "en": "Decode the Mad man"}, {"id": 10226, "file": "10226_Hardwood_species.cpp", "pdf": "10226/10226_Hardwood_species.pdf", "data": "10226/problem.js", "en": "Hardwood Species"}, {"id": 10229, "file": "10229_Modular_Fibonacci.cpp", "pdf": "10229/10229_Modular_Fibonacci.pdf", "data": "10229/problem.js", "en": "Modular Fibonacci"}, {"id": 10235, "file": "10235_Simply_Emirp.cpp", "pdf": "10235/10235_Simply_Emirp.pdf", "data": "10235/problem.js", "en": "Simply Emirp"}, {"id": 10242, "file": "10242_Fourth_Point!.cpp", "pdf": "10242/10242_Fourth_Point!.pdf", "data": "10242/problem.js", "en": "Fourth Point!!"}, {"id": 10252, "file": "10252_Common_Permutation.cpp", "pdf": "10252/10252_Common_Permutation.pdf", "data": "10252/problem.js", "en": "Common Permutation"}, {"id": 10258, "file": "10258_Contest_Scoreboard.cpp", "pdf": "10258/10258_Contest_Scoreboard.pdf", "data": "10258/problem.js", "en": "Contest Scoreboard"}, {"id": 10260, "file": "10260_Soundex.cpp", "pdf": "10260/10260_Soundex.pdf", "data": "10260/problem.js", "en": "Soundex"}, {"id": 10268, "file": "10268_498'.cpp", "pdf": "10268/10268_498'.pdf", "data": "10268/problem.js", "en": "498-bis"}, {"id": 10279, "file": "10279_Mine_Sweeper.cpp", "pdf": "10279/10279_Mine_Sweeper.pdf", "data": "10279/problem.js", "en": "Mine Sweeper"}, {"id": 10281, "file": "10281_Average_Speed.cpp", "pdf": "10281/10281_Average_Speed.pdf", "data": "10281/problem.js", "en": "Average Speed"}, {"id": 10338, "file": "10338_Mischievous_Children.cpp", "pdf": "10338/10338_Mischievous_Children.pdf", "data": "10338/problem.js", "en": "Mischievous Children"}, {"id": 10409, "file": "10409_Die_Game.cpp", "pdf": "10409/10409_Die_Game.pdf", "data": "10409/problem.js", "en": "Die Game"}, {"id": 10415, "file": "10415_Eb_Alto_Saxophone_Player.cpp", "pdf": "10415/10415_Eb_Alto_Saxophone_Player.pdf", "data": "10415/problem.js", "en": "Eb Alto Saxophone Player"}, {"id": 10420, "file": "10420_List_of_Conquests.cpp", "pdf": "10420/10420_List_of_Conquests.pdf", "data": "10420/problem.js", "en": "List of Conquests"}, {"id": 10579, "file": "10579_Fibonacci_Numbers.cpp", "pdf": "10579/10579_Fibonacci_Numbers.pdf", "data": "10579/problem.js", "en": "Fibonacci Numbers"}, {"id": 10642, "file": "10642_Can_You_Solve_It.cpp", "pdf": "10642/10642_Can_You_Solve_It.pdf", "data": "10642/problem.js", "en": "Can You Solve It?"}, {"id": 10673, "file": "10673_Play_with_Floor_and_Ceil.cpp", "pdf": "10673/10673_Play_with_Floor_and_Ceil.pdf", "data": "10673/problem.js", "en": "Play with Floor and Ceil"}, {"id": 10783, "file": "10783_Odd_Sum.cpp", "pdf": "10783/10783_Odd_Sum.pdf", "data": "10783/problem.js", "en": "Odd Sum"}, {"id": 10800, "file": "10800_Not_That_Kind_of_Graph.cpp", "pdf": "10800/10800_Not_That_Kind_of_Graph.pdf", "data": "10800/problem.js", "en": "Not That Kind of Graph"}, {"id": 10812, "file": "10812_Beat_the_Spread.cpp", "pdf": "10812/10812_Beat_the_Spread.pdf", "data": "10812/problem.js", "en": "Beat the Spread!"}, {"id": 10858, "file": "10858_Unique_Factorization.cpp", "pdf": "10858/10858_Unique_Factorization.pdf", "data": "10858/problem.js", "en": "Unique Factorization"}, {"id": 10908, "file": "10908_Largest_Square.cpp", "pdf": "10908/10908_Largest_Square.pdf", "data": "10908/problem.js", "en": "Largest Square"}, {"id": 10921, "file": "10921_Find_The_Telephone.cpp", "pdf": "10921/10921_Find_The_Telephone.pdf", "data": "10921/problem.js", "en": "Find The Telephone"}, {"id": 10922, "file": "10922_2_the_9s.cpp", "pdf": "10922/10922_2_the_9s.pdf", "data": "10922/problem.js", "en": "2 the 9s"}, {"id": 10929, "file": "10929_You_can_say_11.cpp", "pdf": "10929/10929_You_can_say_11.pdf", "data": "10929/problem.js", "en": "You can say 11"}, {"id": 10931, "file": "10931_Parity.cpp", "pdf": "10931/10931_Parity.pdf", "data": "10931/problem.js", "en": "Parity"}, {"id": 11005, "file": "11005_Cheapest_Base.cpp", "pdf": "11005/11005_Cheapest_Base.pdf", "data": "11005/problem.js", "en": "Cheapest Base"}, {"id": 11042, "file": "11042_Complex_difficult_and_complicated.cpp", "pdf": "11042/11042_Complex_difficult_and_complicated.pdf", "data": "11042/problem.js", "en": "Complex, difficult and complicated"}, {"id": 11063, "file": "11063_B2_Sequence_CPE48_23.cpp", "pdf": "11063/11063_B2_Sequence_CPE48_23.pdf", "data": "11063/problem.js", "en": "B2-Sequence"}, {"id": 11078, "file": "11078_Open_Credit_System.cpp", "pdf": "11078/11078_Open_Credit_System.pdf", "data": "11078/problem.js", "en": "Open Credit System"}, {"id": 11150, "file": "11150_Cola.cpp", "pdf": "11150/11150_Cola.pdf", "data": "11150/problem.js", "en": "Cola"}, {"id": 11321, "file": "11321_Sort_Sort_and_Sort.cpp", "pdf": "11321/11321_Sort_Sort_and_Sort.pdf", "data": "11321/problem.js", "en": "Sort! Sort!! And Sort!!!"}, {"id": 11332, "file": "11332_Summing_Digits.cpp", "pdf": "11332/11332_Summing_Digits.pdf", "data": "11332/problem.js", "en": "Summing Digits"}, {"id": 11344, "file": "11344_The_Huge_One.cpp", "pdf": "11344/11344_The_Huge_One.pdf", "data": "11344/problem.js", "en": "The Huge One"}, {"id": 11349, "file": "11349_Symmetric_Matrix.cpp", "pdf": "11349/11349_Symmetric_Matrix.pdf", "data": "11349/problem.js", "en": "Symmetric Matrix"}, {"id": 11356, "file": "11356_Dates.cpp", "pdf": "11356/11356_Dates.pdf", "data": "11356/problem.js", "en": "Dates"}, {"id": 11417, "file": "11417_GCD.cpp", "pdf": "11417/11417_GCD.pdf", "data": "11417/problem.js", "en": "GCD"}, {"id": 11461, "file": "11461_quare_Numbers.cpp", "pdf": "11461/11461_quare_Numbers.pdf", "data": "11461/problem.js", "en": "Square Numbers"}, {"id": 11541, "file": "11541_Decoding.cpp", "pdf": "11541/11541_Decoding.pdf", "data": "11541/problem.js", "en": "Decoding"}, {"id": 11576, "file": "11576_Scrolling_Sign.cpp", "pdf": "11576/11576_Scrolling_Sign.pdf", "data": "11576/problem.js", "en": "Scrolling Sign"}, {"id": 11583, "file": "11583_Alien_DNA.cpp", "pdf": "11583/11583_Alien_DNA.pdf", "data": "11583/problem.js", "en": "Alien DNA"}, {"id": 12019, "file": "12019_Doom's_Day_Algorithm.cpp", "pdf": "12019/12019_Doom's_Day_Algorithm.pdf", "data": "12019/problem.js", "en": "Doom's Day Algorithm"}, {"id": 12032, "file": "12032_The_Monkey_and_the_Oiled_Bamboo.cpp", "pdf": "12032/12032_The_Monkey_and_the_Oiled_Bamboo.pdf", "data": "12032/problem.js", "en": "The Monkey and the Oiled Bamboo"}, {"id": 12289, "file": "12289_One_Two_Three.cpp", "pdf": "12289/12289_One_Two_Three.pdf", "data": "12289/problem.js", "en": "One-Two-Three"}]}];
+
+const CACHE = {};
+let catIndex = -1;
+let setIndex = 0;
+let probIndex = 0;
+let activeKey = null;
+
+window.__LOAD_PROBLEM = function(id, data){
+  if (catIndex < 0) return;
+  const cat = CATEGORIES[catIndex];
+  const key = cat.id + ':' + id;
+  CACHE[key] = data;
+  if (activeKey === key){
+    renderProblemData(id, data);
+  }
+};
+
+function loadProblem(cat, p){
+  const key = cat.id + ':' + p.id;
+  activeKey = key;
+  if (CACHE[key]){
+    renderProblemData(p.id, CACHE[key]);
+    return;
+  }
+  document.getElementById('zh').innerHTML = '<p style="color:#6b7385">載入中…</p>';
+  document.getElementById('notes').innerHTML = '';
+  document.getElementById('code').textContent = '';
+
+  const s = document.createElement('script');
+  s.src = encodeURI(cat.base + p.data);
+  s.onload = () => s.remove();
+  s.onerror = () => {
+    if (activeKey === key){
+      document.getElementById('zh').innerHTML = '<p style="color:#b91c1c">無法載入題目資料：' + escapeHtml(cat.base + p.data) + '</p>';
+    }
+    s.remove();
+  };
+  document.head.appendChild(s);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderZh(id, data){
+  const sections = (data.sum || '').split('\n').map(line => {
+    const m = line.match(/^(題意|輸入|輸出|範例)：(.*)$/);
+    if (m) return `<h3>${m[1]}</h3><p>${escapeHtml(m[2])}</p>`;
+    const h = line.match(/^【(.+?)】$/);
+    if (h) return `<h3>${escapeHtml(h[1])}</h3>`;
+    if (line === '') return '';
+    return `<p>${escapeHtml(line)}</p>`;
+  }).join('');
+  return `<h2><span class="pno">${id}</span>${escapeHtml(data.zh || '')}</h2>${sections}`;
+}
+
+function renderNotes(n){
+  n = n || {};
+  const items = [];
+  if (n.concept) items.push(`<div class="note-box"><div class="note-label">解題思路</div><div class="note-text">${escapeHtml(n.concept)}</div></div>`);
+  if (n.formula) items.push(`<div class="note-box formula"><div class="note-label">公式／規則</div><div class="note-text">${escapeHtml(n.formula)}</div></div>`);
+  if (n.syntax) items.push(`<div class="note-box"><div class="note-label">語法重點</div><div class="note-text">${escapeHtml(n.syntax)}</div></div>`);
+  return items.join('');
+}
+
+function renderProblemData(id, data){
+  document.getElementById('zh').innerHTML = renderZh(id, data);
+  document.getElementById('zh').scrollTop = 0;
+  document.getElementById('notes').innerHTML = renderNotes(data.notes);
+  document.getElementById('code').textContent = data.code || '';
+}
+
+function fillOverview(){
+  document.getElementById('ovGrid').innerHTML = CATEGORIES.map((c, i) => `
+    <button class="ov-card" type="button" onclick="openCategory(${i})">
+      <div class="ov-card-top">
+        <h3>${escapeHtml(c.name)}</h3>
+        <span class="ov-badge">${c.count} 題</span>
+      </div>
+      <p>${escapeHtml(c.desc)}</p>
+    </button>`).join('');
+}
+
+function fillCatPicker(){
+  document.getElementById('catPicker').innerHTML =
+    '<option value="-1">— 選擇分類 —</option>' +
+    CATEGORIES.map((c, i) => `<option value="${i}">${escapeHtml(c.name)}（${c.count}）</option>`).join('');
+}
+
+function showOverview(){
+  catIndex = -1;
+  activeKey = null;
+  document.title = '競技程式設計題庫';
+  document.getElementById('catPicker').value = '-1';
+  document.getElementById('setPicker').style.display = 'none';
+  document.getElementById('picker').style.display = 'none';
+  document.getElementById('navBox').style.display = 'none';
+  document.getElementById('counter').textContent = '';
+  document.getElementById('overview').style.display = '';
+  document.getElementById('reader').style.display = 'none';
+}
+
+function currentList(){
+  const cat = CATEGORIES[catIndex];
+  return cat.sets ? cat.sets[setIndex].problems : cat.problems;
+}
+
+function openCategory(ci, si = 0, pi = 0){
+  catIndex = ci;
+  setIndex = si;
+  probIndex = pi;
+  const cat = CATEGORIES[catIndex];
+  document.title = cat.name + ' · 競技程式設計題庫';
+  document.getElementById('catPicker').value = String(ci);
+  document.getElementById('overview').style.display = 'none';
+  document.getElementById('reader').style.display = '';
+  document.getElementById('picker').style.display = '';
+  document.getElementById('navBox').style.display = '';
+
+  const setPicker = document.getElementById('setPicker');
+  if (cat.sets){
+    setPicker.style.display = '';
+    setPicker.innerHTML = cat.sets.map((s, i) =>
+      `<option value="${i}">${escapeHtml(s.name)}（${s.problems.length} 題）</option>`).join('');
+    setPicker.value = String(setIndex);
+  } else {
+    setPicker.style.display = 'none';
+  }
+
+  fillPicker();
+  show(probIndex);
+}
+
+function fillPicker(){
+  const list = currentList();
+  document.getElementById('picker').innerHTML = list.map((p, i) =>
+    `<option value="${i}">UVa ${p.id}  ${escapeHtml(p.en)}</option>`).join('');
+}
+
+function show(i){
+  const cat = CATEGORIES[catIndex];
+  const list = currentList();
+  probIndex = (i + list.length) % list.length;
+  const p = list[probIndex];
+  document.getElementById('picker').value = String(probIndex);
+  document.getElementById('counter').textContent = cat.sets
+    ? `${cat.sets[setIndex].name} · ${probIndex + 1} / ${list.length}`
+    : `${probIndex + 1} / ${list.length}`;
+
+  const pdfEl = document.getElementById('pdf');
+  const missEl = document.getElementById('pdfMissing');
+  if (p.pdf){
+    document.getElementById('pdfName').textContent = p.file.replace(/\.cpp$/, '.pdf');
+    pdfEl.style.display = '';
+    missEl.style.display = 'none';
+    pdfEl.src = encodeURI(cat.base + p.pdf);
+  } else {
+    document.getElementById('pdfName').textContent = '（無英文 PDF）';
+    pdfEl.style.display = 'none';
+    pdfEl.removeAttribute('src');
+    missEl.style.display = 'flex';
+    missEl.textContent = `此題尚無官方英文原文 PDF。`;
+  }
+  document.getElementById('solName').textContent = p.file;
+  loadProblem(cat, p);
+}
+
+document.getElementById('homeBtn').addEventListener('click', showOverview);
+document.getElementById('catPicker').addEventListener('change', e => {
+  const v = Number(e.target.value);
+  if (v < 0) showOverview();
+  else openCategory(v);
+});
+document.getElementById('setPicker').addEventListener('change', e => {
+  setIndex = Number(e.target.value);
+  fillPicker();
+  show(0);
+});
+document.getElementById('picker').addEventListener('change', e => show(Number(e.target.value)));
+document.getElementById('prev').addEventListener('click', () => show(probIndex - 1));
+document.getElementById('next').addEventListener('click', () => show(probIndex + 1));
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const code = document.getElementById('code').textContent;
+  try {
+    await navigator.clipboard.writeText(code);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '已複製';
+    setTimeout(() => btn.textContent = '複製程式碼', 1500);
+  } catch {}
+});
+
+fillOverview();
+fillCatPicker();
+
+const params = new URLSearchParams(location.search);
+const initCat = params.get('cat');
+if (initCat){
+  const ci = CATEGORIES.findIndex(c => c.id.toLowerCase() === initCat.toLowerCase());
+  if (ci >= 0) openCategory(ci);
+  else showOverview();
+} else {
+  showOverview();
+}
+</script>
 </body>
 </html>
